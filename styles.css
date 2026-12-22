@@ -1,0 +1,693 @@
+/* ==========================================================================
+   Fantasia — Calm Twilight Ruin Aesthetic (GRIS / Monument Valley / Hollow Knight)
+   High contrast, generous spacing, 64px+ iPad touch targets.
+   ========================================================================== */
+
+:root {
+  --bg-deep: #131a2c;
+  --surface-panel: rgba(20, 27, 46, 0.9);
+  --surface-panel-strong: rgba(24, 32, 54, 0.96);
+  --border-soft: rgba(132, 152, 194, 0.36);
+  --border-bright: rgba(245, 207, 118, 0.7);
+  --text-main: #edf2f9;
+  --text-muted: #b4c2db;
+  --accent-gold: #f5cf76;
+  --accent-cyan: #7ad8f5;
+  --accent-bloom: #9fd8b5;
+  --accent-plum: #7d61b8;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-calm: 0 10px 28px rgba(7, 10, 20, 0.42);
+  --target-size: 44px;
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-ui: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+.app-shell {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.world-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* SVG interactive affordances & smooth animations */
+#prism-beam,
+#layer-hero,
+#layer-svg-fx,
+.world-prop {
+  pointer-events: none;
+}
+
+.world-hit {
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: all;
+}
+
+.smooth-mech {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, fill 0.36s ease;
+}
+
+.smooth-pillar {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.hero-actor {
+  transition: transform 0.08s linear;
+}
+
+.hero-actor.is-casting .wand-arm {
+  animation: wandCast 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wandCast {
+  0% { transform: rotate(0deg); }
+  38% { transform: rotate(-36deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.bell-swing.is-ringing {
+  animation: bellSwing 1.05s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+@keyframes bellSwing {
+  0% { transform: rotate(0deg); }
+  18% { transform: rotate(14deg); }
+  38% { transform: rotate(-11deg); }
+  58% { transform: rotate(7deg); }
+  78% { transform: rotate(-3.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.world-prop.is-pulsing {
+  animation: propPulse 0.9s ease-out;
+}
+
+@keyframes propPulse {
+  0% { filter: brightness(1); }
+  30% { filter: brightness(1.45); }
+  100% { filter: brightness(1); }
+}
+
+.cast-arc {
+  animation: arcFade 0.65s ease-out forwards;
+}
+
+@keyframes arcFade {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* Focus outlines */
+:where(button):focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Top HUD ---------- */
+.hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding:
+    max(12px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    0
+    max(16px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+
+.hud-cluster {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-info {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 8px 16px;
+  box-shadow: var(--shadow-calm);
+  backdrop-filter: blur(8px);
+}
+
+.area-heading {
+  display: flex;
+  flex-direction: column;
+  padding-right: 10px;
+  border-right: 1px solid rgba(132, 152, 194, 0.25);
+}
+
+.area-chapter {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.area-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-main);
+  letter-spacing: 0.01em;
+}
+
+.moon-gems {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 4px;
+}
+
+.gem {
+  width: 15px;
+  height: 15px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  border: 1.8px solid var(--text-muted);
+  background: rgba(132, 152, 194, 0.14);
+  transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.gem.is-solved {
+  background: var(--accent-gold);
+  border-color: #fff6d9;
+  box-shadow: 0 0 12px rgba(245, 207, 118, 0.75);
+}
+
+.seed-pill {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(132, 152, 194, 0.12);
+  border: 1px solid rgba(132, 152, 194, 0.2);
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-block-size: max(var(--target-size), 50px);
+  min-inline-size: 64px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-panel);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-calm);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(34, 45, 74, 0.95);
+  border-color: rgba(180, 198, 232, 0.6);
+}
+
+.hud-btn:active {
+  transform: scale(0.97);
+}
+
+.hud-btn[aria-pressed='false'] {
+  color: var(--text-muted);
+}
+
+.hud-btn-quiet {
+  background: rgba(20, 27, 46, 0.72);
+  color: var(--text-muted);
+}
+
+.btn-glyph {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* ---------- Toast ---------- */
+.status-toast {
+  position: absolute;
+  top: max(76px, calc(env(safe-area-inset-top, 0px) + 68px));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--surface-panel-strong);
+  border: 1px solid rgba(245, 207, 118, 0.48);
+  color: var(--text-main);
+  font-size: 0.98rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-calm);
+  pointer-events: none;
+  max-width: min(86vw, 560px);
+  text-align: center;
+}
+
+/* ---------- Bottom Diegetic Bar ---------- */
+.hud-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding:
+    0
+    max(16px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+
+.clue-plaque {
+  flex: 1 1 auto;
+  max-width: 660px;
+  min-inline-size: 0;
+  background: var(--surface-panel-strong);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 12px 18px 14px;
+  box-shadow: var(--shadow-calm);
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.35s ease;
+}
+
+.clue-plaque.is-updated {
+  border-color: var(--border-bright);
+}
+
+.clue-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.clue-source {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.clue-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.clue-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 46px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.78rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.word-chip:hover {
+  background: rgba(132, 152, 194, 0.15);
+}
+
+.word-chip.is-spell-word {
+  color: var(--accent-cyan);
+  border-color: rgba(122, 216, 245, 0.34);
+  background: rgba(122, 216, 245, 0.08);
+}
+
+.word-chip.is-highlighted {
+  background: rgba(245, 207, 118, 0.22);
+  border-color: var(--accent-gold);
+  color: #fff8df;
+  transform: translateY(-2px);
+}
+
+/* Wand Spell Medallions */
+.wand-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  box-shadow: var(--shadow-calm);
+  backdrop-filter: blur(10px);
+}
+
+.wand-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-inline-size: 76px;
+  min-block-size: 68px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(132, 152, 194, 0.34);
+  background: rgba(29, 38, 64, 0.88);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wand-btn:hover {
+  border-color: rgba(203, 213, 225, 0.65);
+}
+
+.wand-btn:active {
+  transform: scale(0.95);
+}
+
+.wand-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.wand-icon-light { color: var(--accent-gold); }
+.wand-icon-bloom { color: var(--accent-bloom); }
+.wand-icon-lift  { color: var(--accent-cyan); }
+
+.wand-word {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.wand-btn[data-spell='LIGHT'][aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  background: rgba(245, 207, 118, 0.18);
+  box-shadow: 0 0 18px rgba(245, 207, 118, 0.32);
+}
+
+.wand-btn[data-spell='BLOOM'][aria-pressed='true'] {
+  border-color: var(--accent-bloom);
+  background: rgba(159, 216, 181, 0.18);
+  box-shadow: 0 0 18px rgba(159, 216, 181, 0.32);
+}
+
+.wand-btn[data-spell='LIFT'][aria-pressed='true'] {
+  border-color: var(--accent-cyan);
+  background: rgba(122, 216, 245, 0.18);
+  box-shadow: 0 0 18px rgba(122, 216, 245, 0.32);
+}
+
+/* ---------- Entry Title Overlay ---------- */
+.title-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(13, 18, 32, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 40;
+  transition: opacity 0.45s ease;
+}
+
+.title-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title-card {
+  width: min(560px, 100%);
+  background: linear-gradient(180deg, rgba(25, 34, 58, 0.96), rgba(18, 24, 42, 0.98));
+  border: 1px solid rgba(152, 174, 214, 0.38);
+  border-radius: 26px;
+  padding: 36px 38px 30px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(4, 7, 16, 0.65);
+}
+
+.title-moon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff8e2, #e5d8b2 72%, #b9b29e);
+  box-shadow: 0 0 28px rgba(245, 207, 118, 0.36);
+}
+
+.title-eyebrow,
+.dialog-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.title-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f6f8fc;
+  text-wrap: balance;
+}
+
+.title-sub {
+  margin: 6px 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--accent-cyan);
+}
+
+.title-desc,
+.dialog-body {
+  margin: 0 auto 26px;
+  max-width: 44ch;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.title-note {
+  margin: 16px 0 0;
+  font-size: 0.82rem;
+  color: rgba(180, 194, 219, 0.76);
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 56px;
+  min-inline-size: 180px;
+  padding: 12px 28px;
+  border-radius: 16px;
+  font-family: var(--font-ui);
+  font-size: 1.04rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, filter 0.2s ease, border-color 0.2s ease;
+}
+
+.primary-btn {
+  border: 1px solid #fae2a3;
+  background: #f2cf7e;
+  color: #182038;
+  box-shadow: 0 8px 22px rgba(242, 207, 126, 0.25);
+}
+
+.primary-btn:hover {
+  filter: brightness(1.06);
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+  transform: scale(0.97);
+}
+
+.secondary-btn {
+  border: 1px solid var(--border-soft);
+  background: rgba(34, 45, 74, 0.86);
+  color: var(--text-main);
+}
+
+.secondary-btn:hover {
+  border-color: rgba(203, 213, 225, 0.6);
+}
+
+/* ---------- Native Celebration Modal Dialog ---------- */
+.complete-dialog {
+  width: min(540px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid rgba(245, 207, 118, 0.45);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(25, 34, 58, 0.98), rgba(18, 24, 42, 0.99));
+  color: var(--text-main);
+  box-shadow: 0 28px 72px rgba(4, 7, 16, 0.72);
+}
+
+.complete-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.complete-dialog::backdrop {
+  background: rgba(9, 13, 24, 0.74);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-inner {
+  padding: 34px 32px 30px;
+  text-align: center;
+}
+
+.complete-dialog h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  color: #f6f8fc;
+  text-wrap: balance;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .smooth-mech,
+  .smooth-pillar,
+  .hero-actor,
+  .title-overlay {
+    transition-duration: 0.01ms !important;
+  }
+  .bell-swing.is-ringing,
+  .hero-actor.is-casting .wand-arm,
+  .world-prop.is-pulsing {
+    animation: none !important;
+  }
+}
+
+/* Compact landscape fallback (smaller tablets / split view) */
+@media (max-width: 900px) {
+  .area-heading {
+    border-right: none;
+    padding-right: 0;
+  }
+  .seed-pill {
+    display: none;
+  }
+  .hud-bottom {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .clue-plaque {
+    max-width: 100%;
+    padding: 10px 14px;
+  }
+  .word-chip {
+    min-block-size: 40px;
+    font-size: 1.2rem;
+    padding: 2px 8px;
+  }
+  .wand-btn {
+    min-inline-size: 68px;
+    min-block-size: 58px;
+  }
+}

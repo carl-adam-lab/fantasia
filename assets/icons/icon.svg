@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161d34" />
+      <stop offset="100%" stop-color="#2a2248" />
+    </linearGradient>
+    <mask id="crescent">
+      <rect width="512" height="512" fill="#ffffff" />
+      <circle cx="318" cy="192" r="102" fill="#000000" />
+    </mask>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+
+  <!-- Subtle cyan crystal arch -->
+  <path
+    d="M 92 436 L 92 256 A 164 164 0 0 1 420 256 L 420 436"
+    fill="none"
+    stroke="#6ecff6"
+    stroke-opacity="0.38"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+
+  <!-- Warm gold crescent moon -->
+  <circle cx="256" cy="210" r="112" fill="#f5cf76" mask="url(#crescent)" />
+
+  <!-- Soft star glint -->
+  <polygon
+    points="336,118 346,144 372,154 346,164 336,190 326,164 300,154 326,144"
+    fill="#fff4ce"
+    opacity="0.96"
+  />
+
+  <!-- Pointed purple witch hat -->
+  <ellipse cx="256" cy="376" rx="146" ry="34" fill="#473073" stroke="#8a6ac7" stroke-width="6" />
+  <polygon
+    points="174,368 256,198 330,232 288,246 342,368"
+    fill="#563a8c"
+    stroke="#8a6ac7"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+  <!-- Gold hat band -->
+  <path
+    d="M 176 352 Q 256 384 338 352"
+    fill="none"
+    stroke="#f2cf7e"
+    stroke-width="18"
+    stroke-linecap="round"
+  />
+</svg>

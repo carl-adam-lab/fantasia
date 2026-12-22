@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fantasia" />
+  <meta name="theme-color" content="#14192b" />
+  <title>Fantasia — The Sunken Moonbridge</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Full-bleed Unified SVG + Ambient Canvas Stage -->
+    <main id="stage-wrap" class="stage-wrap" aria-label="Fantasia interactive world">
+      <svg
+        id="world-svg"
+        class="world-svg"
+        viewBox="0 0 1024 768"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="The Sunken Moonbridge twilight ruins with levers, prism mirror, crystal bridge, bells, and lunar moth"
+      ></svg>
+      <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- Minimal Top Expedition Bar -->
+      <header class="hud-top">
+        <div class="hud-cluster hud-info" aria-label="Area progress">
+          <div class="area-heading">
+            <span class="area-chapter">Chapter I</span>
+            <span class="area-title">The Sunken Moonbridge</span>
+          </div>
+          <div class="moon-gems" id="moon-gems" aria-label="Puzzles solved">
+            <span class="gem" data-gem="1" title="Sluice Gate"></span>
+            <span class="gem" data-gem="2" title="Moonbridge"></span>
+            <span class="gem" data-gem="3" title="Lunar Moth"></span>
+          </div>
+          <span class="seed-pill" id="seed-pill">Seed 1042</span>
+        </div>
+
+        <nav class="hud-cluster hud-actions" aria-label="World controls">
+          <button id="btn-new-seed" class="hud-btn" type="button" aria-label="New Seed">
+            <span class="btn-glyph" aria-hidden="true">↻</span>
+            <span>New Seed</span>
+          </button>
+          <button id="btn-chimes" class="hud-btn" type="button" aria-pressed="true" aria-label="Toggle calm chimes">
+            <span class="btn-glyph" aria-hidden="true">♪</span>
+            <span id="chimes-label">Chimes On</span>
+          </button>
+          <button id="btn-reset" class="hud-btn hud-btn-quiet" type="button" aria-label="Reset current area">
+            <span>Reset</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Subtle floating status notice (polite live region) -->
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Bottom Diegetic Bar: Tappable Reading Clue Plaque + Wand Spells -->
+      <footer class="hud-bottom">
+        <section class="clue-plaque" id="clue-plaque" aria-label="World reading clue">
+          <div class="clue-meta">
+            <span class="clue-source" id="clue-source">Mossy Stone</span>
+            <span class="clue-hint" id="clue-hint">Tap words as you read</span>
+          </div>
+          <div class="clue-words" id="clue-words"></div>
+        </section>
+
+        <div class="wand-bar" id="wand-bar" role="group" aria-label="Wand spells">
+          <button class="wand-btn" type="button" data-spell="LIGHT" aria-pressed="false">
+            <span class="wand-icon wand-icon-light" aria-hidden="true">☀</span>
+            <span class="wand-word">LIGHT</span>
+          </button>
+          <button class="wand-btn" type="button" data-spell="BLOOM" aria-pressed="false">
+            <span class="wand-icon wand-icon-bloom" aria-hidden="true">✿</span>
+            <span class="wand-word">BLOOM</span>
+          </button>
+          <button class="wand-btn" type="button" data-spell="LIFT" aria-pressed="false">
+            <span class="wand-icon wand-icon-lift" aria-hidden="true">✦</span>
+            <span class="wand-word">LIFT</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Calm Entry Overlay -->
+    <div id="title-overlay" class="title-overlay">
+      <div class="title-card">
+        <div class="title-moon" aria-hidden="true"></div>
+        <p class="title-eyebrow">Chapter I</p>
+        <h1 class="title-heading">Fantasia</h1>
+        <p class="title-sub">The Sunken Moonbridge</p>
+        <p class="title-desc">Tap stone paths to walk. Read carved clues together. Touch levers, mirrors, bells, and cast wand words to awaken the ruins.</p>
+        <button id="btn-begin" class="primary-btn" type="button">Begin Journey</button>
+        <p class="title-note">Silent reading mode · optional calm chimes after first tap</p>
+      </div>
+    </div>
+
+    <!-- Native Modal Celebration Dialog -->
+    <dialog id="complete-dialog" class="complete-dialog" aria-labelledby="complete-title">
+      <div class="dialog-inner">
+        <p class="dialog-eyebrow">Sanctuary Awakened</p>
+        <h1 id="complete-title">The Lunar Moth Takes Flight</h1>
+        <p class="dialog-body" id="complete-summary">You crossed the Sunken Moonbridge and opened the Great Arch.</p>
+        <form method="dialog" class="dialog-actions">
+          <button value="new-seed" class="primary-btn" autofocus>Explore a New Seed</button>
+          <button value="stay" class="secondary-btn">Stay in This World</button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+
+  <script defer src="js/world-gen.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/stage.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
