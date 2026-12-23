@@ -43,13 +43,17 @@
         </div>
 
         <nav class="hud-cluster hud-actions" aria-label="World controls">
+          <button id="btn-tier" class="hud-btn" type="button" aria-label="Change reading tier">
+            <span class="btn-glyph" aria-hidden="true">✦</span>
+            <span id="tier-label">Explorer</span>
+          </button>
           <button id="btn-new-seed" class="hud-btn" type="button" aria-label="New Seed">
             <span class="btn-glyph" aria-hidden="true">↻</span>
             <span>New Seed</span>
           </button>
-          <button id="btn-chimes" class="hud-btn" type="button" aria-pressed="true" aria-label="Toggle calm chimes">
+          <button id="btn-chimes" class="hud-btn" type="button" aria-pressed="true" aria-label="Toggle calm sound">
             <span class="btn-glyph" aria-hidden="true">♪</span>
-            <span id="chimes-label">Chimes On</span>
+            <span id="chimes-label">Sound On</span>
           </button>
           <button id="btn-reset" class="hud-btn hud-btn-quiet" type="button" aria-label="Reset current area">
             <span>Reset</span>
@@ -59,6 +63,9 @@
 
       <!-- Subtle floating status notice (polite live region) -->
       <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Floating world object label badge (connects nouns to props) -->
+      <div id="world-label" class="world-label" aria-hidden="true" hidden></div>
 
       <!-- Bottom Diegetic Bar: Tappable Reading Clue Plaque + Wand Spells -->
       <footer class="hud-bottom">
@@ -108,6 +115,7 @@
         <p class="dialog-body" id="complete-summary">You crossed the Sunken Moonbridge and opened the Great Arch.</p>
         <form method="dialog" class="dialog-actions">
           <button value="new-seed" class="primary-btn" autofocus>Explore a New Seed</button>
+          <button value="fly-again" class="secondary-btn">Fly Again</button>
           <button value="stay" class="secondary-btn">Stay in This World</button>
         </form>
       </div>
